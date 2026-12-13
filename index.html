@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Sunshine — Two Months</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Hind Siliguri, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hind+Siliguri:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        linen: '#F3EFEA',
+                        charcoal: '#1C1B1A',
+                        taupe: '#6E6A63',
+                        gold: '#B88A44',
+                        goldLight: '#C89B54',
+                        hairline: '#E6E1D8',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Hind Siliguri"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            background-color: #FAF8F5;
+            color: #1C1B1A;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #DCD5C9;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B88A44;
+        }
+    </style>
+</head>
+<body class="bg-ivory text-charcoal min-h-screen flex flex-col selection:bg-gold/20 selection:text-charcoal">
+
+    <!-- Top Subtle Header -->
+    <header class="w-full border-b border-hairline/80 bg-ivory/90 backdrop-blur-sm sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-[0.22em] text-taupe font-medium">
+                14.10.2026 &mdash; 04:03 AM
+            </span>
+            <span class="font-serif italic text-lg text-charcoal tracking-wide">
+                Sunshine
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-gold font-medium">
+                Two Months
+            </span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="max-w-3xl mx-auto px-6 sm:px-10 pt-20 pb-16 sm:pt-28 sm:pb-24 text-center">
+            <p class="opacity-0 animate-fade-up text-[11px] uppercase tracking-[0.28em] text-gold font-medium mb-6">
+                October 14, 2026 &middot; 04:03 AM
+            </p>
+            
+            <h1 class="opacity-0 animate-fade-up delay-100 font-serif text-5xl sm:text-7xl font-normal tracking-tight text-charcoal leading-[1.08] mb-8">
+                For <span class="italic text-gold">Sunshine</span>
+            </h1>
+            
+            <p class="opacity-0 animate-fade-up delay-200 text-taupe text-base sm:text-lg font-light leading-relaxed max-w-xl mx-auto mb-14">
+                Two months since an early morning conversation at 04:03 AM quietly changed everything. Between the messages, calls and the moments we have shared in person, every time we meet feels effortless, warm, and unmistakably right.
+            </p>
+
+            <!-- Live Elapsed Counter -->
+            <div class="opacity-0 animate-fade-up delay-300 border border-hairline bg-linen/50 rounded-2xl p-6 sm:p-10 shadow-[0_2px_24px_-12px_rgba(28,27,26,0.06)]">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 pb-6 mb-7 border-b border-hairline">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-taupe font-medium">
+                        Time Elapsed Together
+                    </span>
+                    <span id="milestone-badge" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-gold bg-gold/10 px-3 py-1 rounded-full font-medium">
+                        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                        Two-Month Milestone &middot; Dec 14, 2026
+                    </span>
+                </div>
+
+                <!-- Counter Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-4" aria-live="polite">
+                    <div class="flex flex-col items-center">
+                        <span id="timer-days" class="font-mono tabular-nums text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+                            00
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-taupe mt-2">
+                            Days
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span id="timer-hours" class="font-mono tabular-nums text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+                            00
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-taupe mt-2">
+                            Hours
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span id="timer-minutes" class="font-mono tabular-nums text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+                            00
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-taupe mt-2">
+                            Minutes
+                        </span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span id="timer-seconds" class="font-mono tabular-nums text-3xl sm:text-5xl font-normal text-gold tracking-tight">
+                            00
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-taupe mt-2">
+                            Seconds
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="max-w-5xl mx-auto px-6 sm:px-10">
+            <div class="h-px w-full bg-hairline"></div>
+        </div>
+
+        <!-- Photo Memories Section -->
+        <section id="memories-section" class="max-w-5xl mx-auto px-6 sm:px-10 py-20 sm:py-28">
+            <!-- Section Header & Sort Control -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-gold font-medium mb-3">
+                        Archive of Meetings
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal text-charcoal tracking-tight">
+                        Our Moments
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Sort Toggle -->
+                    <button id="sort-toggle-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-hairline bg-ivory hover:bg-linen text-xs uppercase tracking-[0.16em] text-taupe hover:text-charcoal transition-colors">
+                        <svg class="w-3.5 h-3.5 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 6h18M7 12h10M10 18h4"/>
+                        </svg>
+                        <span id="sort-label">Oldest First</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Memories Grid -->
+            <div id="memories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cards dynamically rendered via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Closing Note Section -->
+        <section class="max-w-2xl mx-auto px-6 sm:px-10 pt-8 pb-24 text-center">
+            <div class="w-12 h-px bg-gold/60 mx-auto mb-10"></div>
+            <blockquote class="font-serif italic text-2xl sm:text-3xl text-charcoal leading-relaxed mb-6">
+                "Here is to two months of us Sunshine, and to every unhurried afternoon and late-night conversation still ahead of us. I love you Urbi. I love you so so much dear Sunshine."
+            </blockquote>
+            <p class="text-[11px] uppercase tracking-[0.26em] text-taupe font-medium">
+                Happy Two Months &middot; Always Yours
+            </p>
+        </section>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-hairline bg-linen/40">
+        <div class="max-w-5xl mx-auto px-6 sm:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-taupe">
+            <span class="tracking-wide">
+                Since October 14, 2026 at 04:03 AM
+            </span>
+            <span class="tracking-wide text-gold">
+                For Sunshine
+            </span>
+        </div>
+    </footer>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-charcoal/90 backdrop-blur-sm" role="dialog" aria-modal="true">
+        <button id="close-lightbox-btn" type="button" aria-label="Close lightbox" class="absolute top-5 right-5 sm:top-8 sm:right-8 p-2.5 rounded-full bg-ivory/10 hover:bg-ivory/20 text-ivory transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="max-w-3xl w-full flex flex-col items-center">
+            <div id="lightbox-media-container" class="w-full max-h-[70vh] rounded-2xl overflow-hidden bg-charcoal flex items-center justify-center shadow-2xl">
+                <!-- Image rendered dynamically -->
+            </div>
+            <div class="w-full mt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-ivory px-1">
+                <div>
+                    <p id="lightbox-date" class="text-[11px] uppercase tracking-[0.22em] text-goldLight font-medium mb-1"></p>
+                    <h4 id="lightbox-title" class="font-serif text-2xl sm:text-3xl font-normal"></h4>
+                    <p id="lightbox-caption" class="text-sm text-ivory/75 font-light mt-1 max-w-xl"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // =========================================================================
+            // 1. LIVE ANNIVERSARY COUNTER (Start: October 14, 2026 at 04:03:00 AM)
+            // =========================================================================
+            const START_DATE = new Date(2026, 9, 14, 4, 3, 0);
+
+            const elDays = document.getElementById('timer-days');
+            const elHours = document.getElementById('timer-hours');
+            const elMinutes = document.getElementById('timer-minutes');
+            const elSeconds = document.getElementById('timer-seconds');
+
+            function padZero(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function updateCounter() {
+                const now = new Date();
+                let diffMs = now.getTime() - START_DATE.getTime();
+                if (diffMs < 0) diffMs = 0;
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / 86400);
+                const hours = Math.floor((totalSeconds % 86400) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                elDays.textContent = padZero(days);
+                elHours.textContent = padZero(hours);
+                elMinutes.textContent = padZero(minutes);
+                elSeconds.textContent = padZero(seconds);
+            }
+
+            updateCounter();
+            setInterval(updateCounter, 1000);
+
+            // =========================================================================
+            // 2. OUR MEMORIES (Exact Order & Filenames)
+            // =========================================================================
+            let sortOrder = 'asc'; // 'asc' = Oldest First, 'desc' = Newest First
+
+            const MEMORIES = [
+                {
+                    id: 'mem-1',
+                    order: 1,
+                    date: '2026-09-13',
+                    title: 'জীবনের সবচেয়ে সুন্দর ট্রেন জার্নি।',
+                    caption: 'আমাদের প্রথম পরিচয়🩺👨‍💻',
+                    imageSrc: '1.jpg'
+                },
+                {
+                    id: 'mem-2',
+                    order: 2,
+                    date: '2026-10-03',
+                    title: 'First longest call',
+                    caption: 'প্রথমবার লম্বা সময় কলে কথা বলার সাহস দেয়ার জন্য ধন্যবাদ! (শুভ জন্মদিন ছুটি আপু 👾)',
+                    imageSrc: '2.JPG'
+                },
+                {
+                    id: 'mem-3',
+                    order: 3,
+                    date: '2026-11-03',
+                    title: 'First meet',
+                    caption: 'প্রথমবার আপনাকে এত কাছে থেকে দেখার সৌভাগ্য। প্রায় হার্টবিট যায় যায় অবস্থা।',
+                    imageSrc: '3.JPG'
+                },
+                {
+                    id: 'mem-4',
+                    order: 4,
+                    date: '2026-11-04',
+                    title: 'বাচ্চা হাত',
+                    caption: 'আপনার ছোট্ট হাতটা প্রথমবার এভাবে ধরেছিলাম!',
+                    imageSrc: '4.jpg'
+                },
+                {
+                    id: 'mem-5',
+                    order: 5,
+                    date: '2026-11-05',
+                    title: 'বাচ্চা হাত',
+                    caption: '',
+                    imageSrc: '5.jpg'
+                },
+                {
+                    id: 'mem-6',
+                    order: 6,
+                    date: '2026-11-06',
+                    title: 'Riskshaw',
+                    caption: 'মনে আছে আমাদের এইদিন রিক্সায় ঘোরা? আমার সবথেকে পছন্দের একটা দিন।',
+                    imageSrc: '6.jpg'
+                },
+                {
+                    id: 'mem-7',
+                    order: 7,
+                    date: '2026-11-06',
+                    title: 'Most favorite',
+                    caption: '',
+                    imageSrc: '7.jpg'
+                },
+                {
+                    id: 'mem-8',
+                    order: 8,
+                    date: '2026-11-07',
+                    title: 'আমার চোখ',
+                    caption: '',
+                    imageSrc: '8.jpg'
+                },
+                {
+                    id: 'mem-9',
+                    order: 9,
+                    date: '2026-11-08',
+                    title: 'Candidd',
+                    caption: 'heeehhhheeee',
+                    imageSrc: '9.JPG'
+                },
+                {
+                    id: 'mem-10',
+                    order: 10,
+                    date: '2026-11-09',
+                    title: 'কি ঘুম',
+                    caption: 'ঘুম ছাড়া কিছু যদি বুঝতো',
+                    imageSrc: '10.jpg'
+                },
+                {
+                    id: 'mem-11',
+                    order: 11,
+                    date: '2026-11-10',
+                    title: 'The evening',
+                    caption: 'আপনার আমার দিকে তাকানো। ঠান্ডা একটা অনুভূতি।',
+                    imageSrc: '11.jpg'
+                },
+                {
+                    id: 'mem-12',
+                    order: 12,
+                    date: '2026-11-10',
+                    title: 'কিছুই বলবো না!',
+                    caption: '',
+                    imageSrc: '12.jpg'
+                },
+                {
+                    id: 'mem-13',
+                    order: 13,
+                    date: '2026-11-13',
+                    title: 'Sight of peace',
+                    caption: '',
+                    imageSrc: '13.jpg'
+                },
+                {
+                    id: 'mem-14',
+                    order: 14,
+                    date: '2026-11-15',
+                    title: 'First see-off',
+                    caption: 'যেদিন ফেলে দিয়ে আসলা স্টেশনে। কিভাবে যে তোমাকে রেখে আসছি।',
+                    imageSrc: '14.jpg'
+                },
+                {
+                    id: 'mem-15',
+                    order: 15,
+                    date: '2026-11-16',
+                    title: 'প্রথম ভিডিও কল',
+                    caption: 'ম্যাডাম এখানেও ঘুম',
+                    imageSrc: '15.jpg'
+                },
+                {
+                    id: 'mem-16',
+                    order: 16,
+                    date: '2026-11-29',
+                    title: 'Together',
+                    caption: '',
+                    imageSrc: '16.jpg'
+                },
+                {
+                    id: 'mem-17',
+                    order: 17,
+                    date: '2026-11-29',
+                    title: '',
+                    caption: 'আপনার লাভা কেক খাওয়ানোর যে একটা মানসিক শান্তি।',
+                    imageSrc: '17.jpg'
+                },
+                {
+                    id: 'mem-18',
+                    order: 18,
+                    date: '2026-11-30',
+                    title: 'BGC to Arong',
+                    caption: 'আপনার হোস্টেল থেকে এসে আমাকে সময় দেয়া ।',
+                    imageSrc: '18.jpg'
+                }
+            ];
+
+            // =========================================================================
+            // 3. FORMATTING & RENDERING
+            // =========================================================================
+            function formatDisplayDate(isoDateStr) {
+                if (!isoDateStr) return '';
+                const parts = isoDateStr.split('-');
+                if (parts.length !== 3) return isoDateStr;
+                const year = parseInt(parts[0], 10);
+                const month = parseInt(parts[1], 10) - 1;
+                const day = parseInt(parts[2], 10);
+                const dateObj = new Date(year, month, day);
+                return dateObj.toLocaleDateString('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+            }
+
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str || '';
+                return div.innerHTML;
+            }
+
+            const memoriesGrid = document.getElementById('memories-grid');
+
+            function renderMemories() {
+                memoriesGrid.innerHTML = '';
+
+                const sorted = [...MEMORIES].sort((a, b) => {
+                    return sortOrder === 'asc' ? a.order - b.order : b.order - a.order;
+                });
+
+                sorted.forEach((item) => {
+                    const card = document.createElement('article');
+                    card.className = 'group bg-white/70 border border-hairline rounded-2xl overflow-hidden flex flex-col transition-all duration-300 hover:border-gold/60 hover:shadow-[0_12px_32px_-16px_rgba(28,27,26,0.12)]';
+
+                    const altText = item.title || item.caption || 'Memory';
+                    const titleHtml = item.title
+                        ? `<h3 class="font-serif text-2xl text-charcoal font-normal leading-snug ${item.caption ? 'mb-2' : ''}">${escapeHtml(item.title)}</h3>`
+                        : '';
+                    const captionHtml = item.caption
+                        ? `<p class="text-sm text-taupe font-light leading-relaxed">${escapeHtml(item.caption)}</p>`
+                        : '';
+
+                    card.innerHTML = `
+                        <div class="relative aspect-[4/3] w-full bg-linen overflow-hidden cursor-pointer" data-action="view" data-id="${escapeHtml(item.id)}">
+                            <img src="${escapeHtml(item.imageSrc)}" alt="${escapeHtml(altText)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]">
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-2">
+                                    ${escapeHtml(formatDisplayDate(item.date))}
+                                </p>
+                                ${titleHtml}
+                                ${captionHtml}
+                            </div>
+                        </div>
+                    `;
+
+                    memoriesGrid.appendChild(card);
+                });
+            }
+
+            // =========================================================================
+            // 4. LIGHTBOX & SORT INTERACTIONS
+            // =========================================================================
+            const lightboxModal = document.getElementById('lightbox-modal');
+            const lightboxMedia = document.getElementById('lightbox-media-container');
+            const lightboxDate = document.getElementById('lightbox-date');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            function openLightbox(item) {
+                const altText = item.title || item.caption || 'Memory';
+                lightboxMedia.innerHTML = `<img src="${escapeHtml(item.imageSrc)}" alt="${escapeHtml(altText)}" class="max-h-[70vh] w-auto object-contain">`;
+                lightboxDate.textContent = formatDisplayDate(item.date);
+                lightboxTitle.textContent = item.title || '';
+                lightboxTitle.style.display = item.title ? '' : 'none';
+                lightboxCaption.textContent = item.caption || '';
+                lightboxCaption.style.display = item.caption ? '' : 'none';
+
+                lightboxModal.classList.remove('hidden');
+                lightboxModal.classList.add('flex');
+            }
+
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                lightboxModal.classList.remove('flex');
+            }
+
+            memoriesGrid.addEventListener('click', function (e) {
+                const viewTrigger = e.target.closest('[data-action="view"]');
+                if (viewTrigger) {
+                    const id = viewTrigger.getAttribute('data-id');
+                    const found = MEMORIES.find((m) => m.id === id);
+                    if (found) openLightbox(found);
+                }
+            });
+
+            const sortToggleBtn = document.getElementById('sort-toggle-btn');
+            const sortLabel = document.getElementById('sort-label');
+            sortToggleBtn.addEventListener('click', function () {
+                sortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+                sortLabel.textContent = sortOrder === 'asc' ? 'Oldest First' : 'Newest First';
+                renderMemories();
+            });
+
+            document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+            lightboxModal.addEventListener('click', (e) => {
+                if (e.target === lightboxModal) closeLightbox();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+
+            // Initial Render
+            renderMemories();
+        })();
+    </script>
+</body>
+</html>
